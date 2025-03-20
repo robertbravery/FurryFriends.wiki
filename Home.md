@@ -1,7 +1,3 @@
-Here's a suggestion for the initial welcome wiki page for your FurryFriends repository:
-
----
-
 # Welcome to FurryFriends
 
 Welcome to the FurryFriends repository! This is a web API application developed in .NET Core to manage Pet Walkers and Pet Sitters. Our goal is to create a comprehensive platform for pet management services.
@@ -65,7 +61,3 @@ This project is licensed under the MIT License. See the [LICENSE](https://github
 ## Contact
 
 If you have any questions or suggestions, feel free to open an issue or contact the repository owner.
-
----
-
-Feel free to modify this template as needed to better suit your project.
