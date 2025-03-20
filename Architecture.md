@@ -81,24 +81,86 @@ classDiagram
 
 ````mermaid path=docs/context/system-context.mmd mode=EDIT
 C4Context
-    title System Context diagram for FurryFriends
+    title System Context diagram for FurryFriends Pet Walking App
 
-    Person(owner, "Pet Owner", "Needs pet care services")
-    Person(walker, "Pet Walker", "Provides pet care services")
+    Person(petOwner, "Pet Owner", "A person who owns a pet and needs walking services")
+    Person(petWalker, "Pet Walker", "A person who provides pet walking services")
 
-    System_Boundary(app, "FurryFriends") {
-        System(core, "Core Application", "Handles business logic")
+    System_Boundary(c1, "FurryFriends App") {
+        System_Boundary(presentation, "Presentation Layer") {
+            System(webApp, "Web Application", "Blazor WebAssembly frontend")
+            System(mobileApp, "Mobile App", ".NET MAUI application")
+            System(webApi, "Web API", "FastEndpoints REST API")
+        }
+
+        System_Boundary(useCase, "Use Cases Layer") {
+            System(commands, "Commands", "Write operations")
+            System(queries, "Queries", "Read operations")
+            System(handlers, "Handlers", "Business logic processors")
+            System(validators, "Validators", "Input validation")
+        }
+
+        System_Boundary(core, "Core Domain Layer") {
+            System(userAggregate, "User Aggregate", "User management domain")
+            System(petWalkerAggregate, "PetWalker Aggregate", "Pet walker management domain")
+            System(clientAggregate, "Client Aggregate", "Client management domain")
+            System(locationAggregate, "Location Aggregate", "Location management domain")
+            System(bookingAggregate, "Booking Aggregate", "Booking management domain")
+        }
+
+        System_Boundary(infrastructure, "Infrastructure Layer") {
+            System(persistence, "Data Persistence", "Entity Framework Core & SQL Server")
+            System(caching, "Caching", "Redis distributed cache")
+            System(messaging, "Message Bus", "Azure Service Bus")
+            System(storage, "File Storage", "Azure Blob Storage")
+        }
+    }
+     System_Boundary(external, "External Services") {
+        System_Ext(stripe, "Stripe", "Payment processing")
+        System_Ext(twilio, "Twilio", "SMS notifications")
+        System_Ext(sendGrid, "SendGrid", "Email service")
+        System_Ext(maps, "Google Maps", "Location services")
     }
 
-    System_Ext(payment, "Payment Gateway", "Processes payments")
-    System_Ext(notification, "Notification Service", "Sends notifications")
-    System_Ext(maps, "Maps Service", "Location services")
+    %% Presentation Layer Relations
+    Rel(petOwner, webApp, "Uses")
+    Rel(petOwner, mobileApp, "Uses")
+    Rel(petWalker, webApp, "Uses")
+    Rel(petWalker, mobileApp, "Uses")
+    Rel(webApp, webApi, "API calls")
+    Rel(mobileApp, webApi, "API calls")
 
-    Rel(owner, app, "Books services")
-    Rel(walker, app, "Provides services")
-    Rel(app, payment, "Processes payments")
-    Rel(app, notification, "Sends notifications")
-    Rel(app, maps, "Uses location services")
+    %% Use Cases Layer Relations
+    Rel(webApi, commands, "Executes")
+    Rel(webApi, queries, "Executes")
+    Rel(commands, handlers, "Processed by")
+    Rel(queries, handlers, "Processed by")
+    Rel(handlers, validators, "Validates using")
+
+    %% Core Domain Layer Relations
+    Rel(handlers, userAggregate, "Uses")
+    Rel(handlers, petWalkerAggregate, "Uses")
+    Rel(handlers, clientAggregate, "Uses")
+    Rel(handlers, locationAggregate, "Uses")
+    Rel(handlers, bookingAggregate, "Uses")
+
+    %% Infrastructure Layer Relations
+    Rel(userAggregate, persistence, "Persisted in")
+    Rel(petWalkerAggregate, persistence, "Persisted in")
+    Rel(clientAggregate, persistence, "Persisted in")
+    Rel(locationAggregate, persistence, "Persisted in")
+    Rel(bookingAggregate, persistence, "Persisted in")
+    
+    %% External Services Relations
+    Rel(infrastructure, stripe, "Processes payments")
+    Rel(infrastructure, twilio, "Sends SMS")
+    Rel(infrastructure, sendGrid, "Sends emails")
+    Rel(infrastructure, maps, "Gets location data")
+
+    %% Infrastructure Cross-Cutting
+    Rel(persistence, caching, "Caches data")
+    Rel(handlers, messaging, "Publishes events")
+    Rel(petWalkerAggregate, storage, "Stores files")
 ````
 
 ## 4. Database Schema (ERD)
