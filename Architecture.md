@@ -122,7 +122,6 @@ C4Context
         System_Ext(maps, "Google Maps", "Location services")
     }
 
-
     Rel(petOwner, webApp, "Uses")
     Rel(petOwner, mobileApp, "Uses")
     Rel(petWalker, webApp, "Uses")
@@ -136,12 +135,6 @@ C4Context
     Rel(queries, handlers, "Processed by")
     Rel(handlers, validators, "Validates using")
 
-    Rel(handlers, userAggregate, "Uses")
-    Rel(handlers, petWalkerAggregate, "Uses")
-    Rel(handlers, clientAggregate, "Uses")
-    Rel(handlers, locationAggregate, "Uses")
-    Rel(handlers, bookingAggregate, "Uses")
-
     Rel(userAggregate, persistence, "Persisted in")
     Rel(petWalkerAggregate, persistence, "Persisted in")
     Rel(clientAggregate, persistence, "Persisted in")
@@ -152,8 +145,7 @@ C4Context
     Rel(infrastructure, twilio, "Sends SMS")
     Rel(infrastructure, sendGrid, "Sends emails")
     Rel(infrastructure, maps, "Gets location data")
-
-    %% Infrastructure Cross-Cutting
+    
     Rel(persistence, caching, "Caches data")
     Rel(handlers, messaging, "Publishes events")
     Rel(petWalkerAggregate, storage, "Stores files")
