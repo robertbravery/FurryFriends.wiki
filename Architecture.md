@@ -140,6 +140,12 @@ C4Context
     Rel(handlers, clientAggregate, "Uses")
     Rel(handlers, locationAggregate, "Uses")
     Rel(handlers, bookingAggregate, "Uses")
+
+    Rel(userAggregate, persistence, "Persisted in")
+    Rel(petWalkerAggregate, persistence, "Persisted in")
+    Rel(clientAggregate, persistence, "Persisted in")
+    Rel(locationAggregate, persistence, "Persisted in")
+    Rel(bookingAggregate, persistence, "Persisted in")
     
     
 ````
