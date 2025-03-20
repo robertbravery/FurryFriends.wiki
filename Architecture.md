@@ -146,6 +146,11 @@ C4Context
     Rel(clientAggregate, persistence, "Persisted in")
     Rel(locationAggregate, persistence, "Persisted in")
     Rel(bookingAggregate, persistence, "Persisted in")
+
+    Rel(infrastructure, stripe, "Processes payments")
+    Rel(infrastructure, twilio, "Sends SMS")
+    Rel(infrastructure, sendGrid, "Sends emails")
+    Rel(infrastructure, maps, "Gets location data")
     
     
 ````
