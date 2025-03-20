@@ -129,26 +129,7 @@ C4Context
     Rel(webApp, webApi, "API calls")
     Rel(mobileApp, webApi, "API calls")
 
-    Rel(webApi, commands, "Executes")
-    Rel(webApi, queries, "Executes")
-    Rel(commands, handlers, "Processed by")
-    Rel(queries, handlers, "Processed by")
-    Rel(handlers, validators, "Validates using")
-
-    Rel(userAggregate, persistence, "Persisted in")
-    Rel(petWalkerAggregate, persistence, "Persisted in")
-    Rel(clientAggregate, persistence, "Persisted in")
-    Rel(locationAggregate, persistence, "Persisted in")
-    Rel(bookingAggregate, persistence, "Persisted in")
-
-    Rel(infrastructure, stripe, "Processes payments")
-    Rel(infrastructure, twilio, "Sends SMS")
-    Rel(infrastructure, sendGrid, "Sends emails")
-    Rel(infrastructure, maps, "Gets location data")
     
-    Rel(persistence, caching, "Caches data")
-    Rel(handlers, messaging, "Publishes events")
-    Rel(petWalkerAggregate, storage, "Stores files")
     
 ````
 
