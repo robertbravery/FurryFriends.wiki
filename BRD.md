@@ -1,3 +1,8 @@
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------
 ## 1. System Overview
 
 FurryFriends is a .NET Core 9 application built using Clean Architecture and Domain-Driven Design principles. It's a pet care platform connecting pet owners with pet walkers and daycare providers.
