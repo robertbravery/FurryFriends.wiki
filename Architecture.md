@@ -135,6 +135,11 @@ C4Context
     Rel(queries, handlers, "Processed by")
     Rel(handlers, validators, "Validates using")
 
+    Rel(handlers, userAggregate, "Uses")
+    Rel(handlers, petWalkerAggregate, "Uses")
+    Rel(handlers, clientAggregate, "Uses")
+    Rel(handlers, locationAggregate, "Uses")
+    Rel(handlers, bookingAggregate, "Uses")
     
     
 ````
