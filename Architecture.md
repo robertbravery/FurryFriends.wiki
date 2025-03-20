@@ -129,6 +129,12 @@ C4Context
     Rel(webApp, webApi, "API calls")
     Rel(mobileApp, webApi, "API calls")
 
+    Rel(webApi, commands, "Executes")
+    Rel(webApi, queries, "Executes")
+    Rel(commands, handlers, "Processed by")
+    Rel(queries, handlers, "Processed by")
+    Rel(handlers, validators, "Validates using")
+
     
     
 ````
