@@ -121,7 +121,45 @@ C4Context
         System_Ext(sendGrid, "SendGrid", "Email service")
         System_Ext(maps, "Google Maps", "Location services")
     }
+%% Presentation Layer Relations
+    Rel(petOwner, webApp, "Uses")
+    Rel(petOwner, mobileApp, "Uses")
+    Rel(petWalker, webApp, "Uses")
+    Rel(petWalker, mobileApp, "Uses")
+    Rel(webApp, webApi, "API calls")
+    Rel(mobileApp, webApi, "API calls")
 
+    %% Use Cases Layer Relations
+    Rel(webApi, commands, "Executes")
+    Rel(webApi, queries, "Executes")
+    Rel(commands, handlers, "Processed by")
+    Rel(queries, handlers, "Processed by")
+    Rel(handlers, validators, "Validates using")
+
+    %% Core Domain Layer Relations
+    Rel(handlers, userAggregate, "Uses")
+    Rel(handlers, petWalkerAggregate, "Uses")
+    Rel(handlers, clientAggregate, "Uses")
+    Rel(handlers, locationAggregate, "Uses")
+    Rel(handlers, bookingAggregate, "Uses")
+
+    %% Infrastructure Layer Relations
+    Rel(userAggregate, persistence, "Persisted in")
+    Rel(petWalkerAggregate, persistence, "Persisted in")
+    Rel(clientAggregate, persistence, "Persisted in")
+    Rel(locationAggregate, persistence, "Persisted in")
+    Rel(bookingAggregate, persistence, "Persisted in")
+    
+    %% External Services Relations
+    Rel(infrastructure, stripe, "Processes payments")
+    Rel(infrastructure, twilio, "Sends SMS")
+    Rel(infrastructure, sendGrid, "Sends emails")
+    Rel(infrastructure, maps, "Gets location data")
+
+    %% Infrastructure Cross-Cutting
+    Rel(persistence, caching, "Caches data")
+    Rel(handlers, messaging, "Publishes events")
+    Rel(petWalkerAggregate, storage, "Stores files")
     
 ````
 
@@ -202,5 +240,3 @@ FurryFriends/
 - Rating and review system
 - Real-time notifications
 - Location-based service matching
-
-Would you like me to expand on any particular section or create additional diagrams for specific components?
